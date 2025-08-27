@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .dashboard {
+      margin: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      font-size: 18px;
+    }
+
+    .dashboard div {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .dashboard div:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .add-section {
+      margin: 20px;
+      text-align: center;
+    }
+
+    .input-box {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      width: 220px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #56ab2f, #a8e063);
+      color: #fff;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #3a7d1a, #6fcf54);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .habit-card {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .habit-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(0, 128, 0, 0.4);
+    }
+
+    .habit-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .habit-info {
+      font-size: 14px;
+      margin: 4px 0;
+    }
+
+    .progress-bar {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      height: 12px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, #11998e, #38ef7d);
+      width: 0%;
+      border-radius: 10px;
+      transition: width 0.6s ease-in-out;
+    }
+
+    .action-btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .mark-btn {
+      background: #38ef7d;
+      color: #000;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .mark-btn:hover {
+      background: #11998e;
+      color: #fff;
+    }
+
+    .delete-btn {
+      background: #ff4d4d;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .delete-btn:hover {
+      background: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <header>🌿 Fresh Green Habit Tracker</header>
+
+  <div class="dashboard">
+    <div id="totalStreaks">🔥 Total Streaks: 0</div>
+    <div id="totalXP">⭐ Total XP: 0</div>
+    <div id="level">🏆 Level: 1</div>
+  </div>
+
+  <div class="add-section">
+    <input type="text" id="habitInput" class="input-box" placeholder="Enter new habit...">
+    <button class="btn" onclick="addHabit()">➕ Add Habit</button>
+  </div>
+
+  <div class="container" id="habitContainer"></div>
+
+  <script>
+    let habits = [
+      { name: "🌅 Wake up early", streak: 0, xp: 0, lastDone: null },
+      { name: "📚 Read 20 mins", streak: 0, xp: 0, lastDone: null },
+      { name: "🏃 Exercise", streak: 0, xp: 0, lastDone: null },
+      { name: "💧 Drink water", streak: 0, xp: 0, lastDone: null },
+    ];
+
+    function renderDashboard() {
+      let totalStreaks = habits.reduce((sum, h) => sum + h.streak, 0);
+      let totalXP = habits.reduce((sum, h) => sum + h.xp, 0);
+      let level = Math.floor(totalXP / 100) + 1;
+
+      document.getElementById("totalStreaks").textContent = `🔥 Total Streaks: ${totalStreaks}`;
+      document.getElementById("totalXP").textContent = `⭐ Total XP: ${totalXP}`;
+      document.getElementById("level").textContent = `🏆 Level: ${level}`;
+    }
+
+    function renderHabits() {
+      const container = document.getElementById("habitContainer");
+      container.innerHTML = "";
+      habits.forEach((habit, index) => {
+        const card = document.createElement("div");
+        card.className = "habit-card";
+
+        card.innerHTML = `
+          <div class="habit-title">${habit.name}</div>
+          <div class="habit-info">🔥 Streak: ${habit.streak} days</div>
+          <div class="habit-info">⭐ XP: ${habit.xp}</div>
+          <div class="progress-bar">
+            <div class="progress" style="width:${habit.streak * 10}%"></div>
+          </div>
+          <div class="action-btns">
+            <button class="mark-btn" onclick="markDone(${index})">✅ Mark Done</button>
+            <button class="delete-btn" onclick="deleteHabit(${index})">❌ Delete</button>
+            <button class="btn" onclick="window.location.href='summary.html'">📊 View Summary</button>
+
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      renderDashboard();
+    }
+
+    function markDone(index) {
+      const today = new Date().toDateString();
+      if (habits[index].lastDone === today) {
+        alert("Already marked today!");
+        return;
+      }
+      habits[index].lastDone = today;
+      habits[index].streak++;
+      habits[index].xp += 10;
+      renderHabits();
+    }
+
+    function addHabit() {
+      const input = document.getElementById("habitInput");
+      if (input.value.trim() === "") return alert("Enter a habit name!");
+      habits.push({ name: input.value, streak: 0, xp: 0, lastDone: null });
+      input.value = "";
+      renderHabits();
+    }
+
+    function deleteHabit(index) {
+      habits.splice(index, 1);
+      renderHabits();
+    }
+
+    renderHabits();
+  </script>
+</body>
+</html>
+

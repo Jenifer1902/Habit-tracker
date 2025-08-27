@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Habits - Habit Tracker</title>
+<style>
+  body { font-family: "Poppins", sans-serif; background: linear-gradient(135deg, #6a11cb, #2575fc); color: #fff; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  h1 { margin-top: 30px; font-size: 36px; text-shadow: 2px 2px 8px rgba(0,0,0,0.4); }
+  .habit-list { width: 90%; max-width: 600px; margin-top: 20px; }
+  .habit-card { background: rgba(255,255,255,0.1); padding: 16px 20px; margin: 12px 0; border-radius: 12px; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+  .habit-card:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+  .habit-title { font-size: 20px; font-weight: bold; }
+  .habit-desc { font-size: 14px; opacity: 0.8; }
+  .start-btn { background: linear-gradient(135deg, #56ab2f, #a8e063); border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; font-size: 18px; margin-top: 20px; transition: 0.3s; }
+  .start-btn:hover { transform: scale(1.05); }
+  footer { margin-top: auto; padding: 20px; font-size: 14px; opacity: 0.8; }
+</style>
+</head>
+<body>
+<h1>Sample Habits</h1>
+<div class="habit-list">
+  <div class="habit-card"><span class="habit-title">Drink 8 Glasses of Water</span><span class="habit-desc">Keep yourself hydrated every day</span></div>
+  <div class="habit-card"><span class="habit-title">Exercise 30 Minutes</span><span class="habit-desc">Walk, run, or do home workouts</span></div>
+  <div class="habit-card"><span class="habit-title">Read 20 Pages</span><span class="habit-desc">Improve knowledge and focus</span></div>
+  <div class="habit-card"><span class="habit-title">Meditate 10 Minutes</span><span class="habit-desc">Reduce stress and improve clarity</span></div>
+  <div class="habit-card"><span class="habit-title">Sleep 7-8 Hours</span><span class="habit-desc">Maintain healthy sleep routine</span></div>
+</div>
+<button class="start-btn" onclick="location.href='habit tracker.html'">Go to Habit Tracker</button>
+<footer>© 2025 Habit Tracker | Designed with ❤️</footer>
+</body>
+</html>

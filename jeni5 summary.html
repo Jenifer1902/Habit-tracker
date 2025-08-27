@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker - Summary</title>
+<style>
+body { margin:0; font-family:Poppins,sans-serif; background:linear-gradient(135deg,#ff9966,#ff5e62); color:#fff; display:flex; flex-direction:column; align-items:center; padding:20px; min-height:100vh;}
+h1{font-size:36px; margin-bottom:20px;text-shadow:2px 2px 8px rgba(0,0,0,0.4);}
+.table { width:90%; max-width:600px; border-collapse: collapse; margin-top:20px;}
+.table th, .table td { padding:12px; border-bottom:1px solid rgba(255,255,255,0.3);}
+.table th { text-align:left; }
+.back-btn, .reset-btn { margin-top:20px; background:#4caf50; color:#fff; padding:12px 24px; border:none; border-radius:12px; cursor:pointer; font-size:16px; text-decoration:none; display:inline-block; text-align:center;}
+.reset-btn { background:#f44336; margin-left:10px;}
+.progress-bar {background: rgba(255,255,255,0.2); border-radius:12px; width:100%; height:18px; overflow:hidden; margin-top:4px;}
+.progress-fill {height:100%; background:#4caf50; text-align:center; line-height:18px; font-size:12px; color:#fff; border-radius:12px;}
+.xp-fill {background:#ffb74d;}
+</style>
+</head>
+<body>
+
+<h1>📊 Habit Summary</h1>
+<table class="table" id="summary-table">
+  <thead>
+    <tr>
+      <th>Habit</th>
+      <th>Streak</th>
+      <th>XP</th>
+      <th>Last Completed</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<div>
+  <!-- Back and Reset buttons -->
+  <a href="habit tracker.html" class="back-btn">⬅ Back to Tracker</a>
+  <button class="reset-btn" id="reset-btn">♻ Reset All Habits</button>
+</div>
+
+<script>
+  function initializeHabits(){
+    let habits = JSON.parse(localStorage.getItem('habits'));
+    if(!habits || !Array.isArray(habits) || habits.length === 0){
+      habits = [
+        {title:"Drink Water", desc:"8 glasses per day", streak:0, xp:0, lastCompleted:null},
+        {title:"Exercise", desc:"30 minutes daily", streak:0, xp:0, lastCompleted:null},
+        {title:"Read Book", desc:"20 pages daily", streak:0, xp:0, lastCompleted:null},
+        {title:"Meditate", desc:"10 minutes", streak:0, xp:0, lastCompleted:null},
+        {title:"Sleep Well", desc:"7-8 hours", streak:0, xp:0, lastCompleted:null}
+      ];
+      localStorage.setItem('habits', JSON.stringify(habits));
+    }
+    return habits;
+  }
+
+  function renderSummary(){
+    const habits = initializeHabits();
+    const tbody = document.querySelector('#summary-table tbody');
+    tbody.innerHTML = '';
+
+    habits.forEach(habit => {
+      if(!habit) return;
+
+      const title = habit.title || '-';
+      const streak = habit.streak || 0;
+      const xp = habit.xp || 0;
+      const lastCompleted = habit.lastCompleted ? new Date(habit.lastCompleted).toLocaleDateString() : '-';
+
+      const streakPercent = Math.min((streak/30)*100,100);
+      const xpPercent = Math.min((xp/100)*100,100);
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${title}</td>
+        <td>
+          ${streak}
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${streakPercent}%"></div>
+          </div>
+        </td>
+        <td>
+          ${xp}
+          <div class="progress-bar">
+            <div class="progress-fill xp-fill" style="width:${xpPercent}%"></div>
+          </div>
+        </td>
+        <td>${lastCompleted}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  renderSummary();
+
+  // Reset button
+  document.getElementById('reset-btn').addEventListener('click', ()=>{
+    if(confirm("Are you sure you want to reset all habits? This cannot be undone.")){
+      localStorage.removeItem('habits');
+      renderSummary();
+      alert("All habits have been reset!");
+    }
+  });
+</script>
+
+</body>
+</html>
